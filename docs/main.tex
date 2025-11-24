@@ -1,0 +1,120 @@
+% \begin{document}
+\documentclass[usletter,11pt]{article}
+
+% --- PAGE SETUP ---
+\usepackage[margin=1.0cm, bottom=1.0cm, top=1.5cm]{geometry}
+\usepackage{parskip} % handles paragraph spacing/indentation
+\setlength{\parskip}{0pt} % no extra space between paragraphs
+\setlength{\parindent}{15pt}
+
+% --- FONTS & LINKS ---
+\usepackage{microtype} % better spacing
+\usepackage{graphicx}
+\usepackage{wrapfig}
+\usepackage{xcolor}
+\usepackage{tikz}
+% \usetikzlibrary{positioning,angles,quotes}
+\usepackage[font=scriptsize]{caption}
+\usepackage[font=scriptsize]{subfig}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+% HEADER
+\usepackage{fancyhdr}
+\fancypagestyle{fancy}{%
+  \renewcommand{\headrulewidth}{0pt}%
+  \fancyhead[L]{{\small\textbf{Mentors:} Steve Heim (heim.steve@cornell.edu), Alec Tristani (ayt34@cornell.edu), Chloé Arson (cfa36@cornell.edu)}}%
+  \fancyhead[R]{}
+  % \fancyfoot[C]{\footnotesize Page \thepage\ of \pageref{LastPage}}%
+}
+
+% CHECKBOXES FOR LISTS
+% \usepackage{fancyhdr}
+\usepackage{amsmath}
+\usepackage{amssymb}
+% \DeclareRobustCommand{\bbone}{\text{\usefont{U}{bbold}{m}{n}1}}
+% \DeclareMathOperator{\EX}{\mathbb{E}}
+\setlist[itemize]{label=$\square$, topsep=2pt, itemsep=0pt, leftmargin=*, parsep=0pt}
+\setlist[itemize,2]{label=$\square$}
+
+% --- BIBLIOGRAPHY ---
+\usepackage[backend=biber, style=ieee, giveninits=true, maxnames=6]{biblatex}
+\addbibresource{library.bib}
+\AtBeginBibliography{\footnotesize}
+
+% --- SECTION HEADING STYLE ---
+\usepackage{titlesec}
+% \titleformat{\section}{\bfseries\large}{\thesection}{1em}{}
+% \titleformat{\subsection}{\bfseries\small}{\thesubsection}{1em}{}
+\fancyfoot{}
+% --- TITLE ---
+\title{{\large {\bfseries Optimization of Utilidor Networks for Efficiency and Resilience}}} % \\ [-1ex]
+    %    {\normalsize Using AI tools to process videos and analyze stability}}
+\author{}
+\date{} % no date
+\makeatletter
+\renewcommand{\maketitle}{
+  \begin{center}
+    % \vspace*{-1ex} % adjust this as needed
+    {\LARGE \bfseries \@title \par}
+  \end{center}
+}
+\makeatother
+
+\begin{document}
+\pagestyle{fancy}
+
+% \vspace{-10ex}
+\maketitle
+% \vspace{-8ex}
+% DESCRIBE THE PROJECT CONCISELY.
+\subsection*{Project Description}
+\begin{wrapfigure}{r}{0.32\textwidth}
+  \vspace{-16pt}
+  \centering
+  \input{figures/network.tex}
+  \caption{A network (a) with a single source (square) and three sinks (circles) and edge costs; (b) a solution with high cost and mid resilience, (c) low cost and low resilience, and (d) mid cost and high resilience.}
+\end{wrapfigure}
+
+Utilidors are dedicated underground corridors that consolidate utilities such as electricity, water, etc. for easier accessibility and maintenance.
+The design of utilidor networks and their associated maintenance systems needs to balance several competing requirements, including not only set-up and operating costs but also resilience, the ability to continue operation despite failure.
+In this project, a city will be modeled and optimized as a graph: utility providers will be modeled as sources, and different areas of the city will be modeled as sinks with different demands.
+The goal of the project will be to explore different optimization strategies, and different combinations of costs representing operating costs and resilience, and their effect on the solution.
+Stretch goals may include simulating edge failures, including multiple types of utility-sources, or considering "repair" scenarios starting from existing networks.
+
+% A utilidor is a dedicated underground corridor that consolidates various utilities, such as electricity, gas, water, telecommunications, and sewer systems into a single, accessible space. This centralized approach facilitates easier and safer maintenance. The Preliminary Value Engineering (VE) Study Report obtained by Town + Gown highlights that the ultimate goal is to improve current infrastructure practices in order to minimize maintenance operations and, consequently, reduce traffic disruptions. Utilidors are still relatively new to the city of New York, and, more broadly, to the United States. 
+
+% The goal of this project is to
+
+% DELIVERABLES
+\subsection*{Deliverables}
+\begin{itemize}
+    \item Code package to reproduce and visualize all experimental results
+    \item Report in the form of a research presentation
+\end{itemize}
+
+% INITIAL WORK PACKAGES
+% I want to see that you've thought out the first steps in more detail (~first month), the rest can be more vague.
+\subsection*{Initial Workpackages}
+The following is a rough plan for the first two weeks, after which the remainder of the project plan should be revisited based on preliminary results and in conversation with your supervisors.
+\begin{itemize}
+    \item Start literature review of related \href{https://medium.com/@tmourtopallas/an-approach-to-classical-discrete-optimization-problems-0e5987417f83}{optimization problems}
+    % \item Install and familiarize yourself with DeepLabCut
+    \item Run the example code, implement a dynamic programming solver for minimum cost, request a code review
+    \item Implement a visualization of solution
+    \item Implement a quantification of the outage-effect from cutting any one edge
+\end{itemize}
+
+\subsection*{Prerequisites:}
+% Here, I want to see that you've thought through what someone needs to know to be able to learn and execute the project successfully, and that you've thought of how to check this when interviewing the student.
+Familiarity with Python and git.
+Interest/experience in combinatorial optimization algorithms is a plus.
+Assessment questions will include: \emph{suppose an edge fails, how would you quantify its effect on the graph?} and \emph{imagine your algorithm keeps converging to a solution you are sure is suboptimal; how would you debug it?}
+% Add two assessment questions that would be asked during an interview.
+\par
+
+\subsection*{How to apply:} email the project mentors, stating why you are interested in this project, how this fits into your studies (brief, 1-2 sentences each), and attach your CV and transcript.
+
+% \pagestyle{plain}
+\printbibliography
+% \pagestyle{plain}
+\end{document}

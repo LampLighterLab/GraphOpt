@@ -1,0 +1,39 @@
+# Network Optimization
+
+Consider a network optimization with sinks and sources; every sink needs to be on a network with at least one source. The optimization problem is to find a network with the lowest cost, where the cost is the sum of the edges of the network. Each problem instance is defined in a datafile with the following format:
+
+```
+number_of_sources_N number_of_sinks_M
+first_source_x first_source_y
+...
+N_source_x
+first_sink_x first_sink_y
+...
+M_sink_x M_sink_y
+```
+for example
+```
+1 3
+0 0
+0 4
+1 4
+-1 4
+```
+means we have 1 source and 3 sinks. The source is at the origin (0, 0), and the sinks are at (0, 4), (1, 3), and (-1, 3).
+
+Solutions should be returned with, on the first line, the computed cost of the network and a boolean (0, 1) indicating if the solution is known to be optimal. Then a new line for each edge, with two integers indicating the start and end nodes of the edge. For example, and possible solution for the above example coudl be
+
+```
+6 1
+1 2
+2 3
+2 4
+```
+
+## Initial tasks
+
+- Create a visualization of the solution
+- Create a module of utilities to check solutions
+  - check if solution is valid (are sink nodes on a network to at least one source)
+  - calculate cost of the network
+- Implement a dynamic programming solver
