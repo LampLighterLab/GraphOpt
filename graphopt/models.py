@@ -1,11 +1,8 @@
-from __future__ import annotations
-
 from dataclasses import dataclass
-from typing import List, Tuple
 
 import numpy as np
 
-Edge = Tuple[int, int]
+Edge = tuple[int, int]
 
 
 @dataclass
@@ -14,19 +11,19 @@ class Problem:
     sinks: np.ndarray  # shape (M, 2)
 
     @property
-    def num_sources(self) -> int:
+    def num_sources(self):
         return int(self.sources.shape[0])
 
     @property
-    def num_sinks(self) -> int:
+    def num_sinks(self):
         return int(self.sinks.shape[0])
 
     @property
-    def total_nodes(self) -> int:
+    def total_nodes(self):
         return self.num_sources + self.num_sinks
 
     @property
-    def node_coordinates(self) -> np.ndarray:
+    def node_coordinates(self):
         """Stacked coordinates for all nodes with sources first, sinks after."""
         return np.vstack([self.sources, self.sinks])
 
@@ -35,13 +32,13 @@ class Problem:
 class Solution:
     cost: float
     is_optimal: bool
-    edges: List[Edge]
+    edges: list[Edge]
 
 
 @dataclass
 class ValidationResult:
     valid: bool
-    unreachable_sinks: List[int]
-    invalid_edges: List[Edge]
+    unreachable_sinks: list[int]
+    invalid_edges: list[Edge]
     computed_cost: float
     claimed_cost_matches: bool

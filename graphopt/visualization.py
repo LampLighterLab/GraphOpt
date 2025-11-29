@@ -1,7 +1,4 @@
-from __future__ import annotations
-
 from pathlib import Path
-from typing import Optional
 
 import pygal
 from pygal.style import Style
@@ -10,13 +7,13 @@ from .models import Problem, Solution, ValidationResult
 
 
 def render_pygal(
-    problem: Problem,
-    solution: Solution,
-    output_path: Path,
+    problem,
+    solution,
+    output_path,
     *,
-    instance_name: Optional[str] = None,
-    validation: Optional[ValidationResult] = None,
-) -> Path:
+    instance_name=None,
+    validation=None,
+):
     """Render a solution with pygal and save it to an SVG file."""
     style = Style(
         background="transparent",

@@ -1,15 +1,12 @@
-from __future__ import annotations
-
 import math
 from collections import deque
-from typing import Iterable, List, Tuple
 
 import numpy as np
 
 from .models import Edge, Problem, Solution, ValidationResult
 
 
-def compute_total_cost(problem: Problem, edges: Iterable[Edge]) -> float:
+def compute_total_cost(problem, edges):
     """Compute the total Euclidean cost of all edges."""
     coords = problem.node_coordinates
     total = 0.0
@@ -18,11 +15,29 @@ def compute_total_cost(problem: Problem, edges: Iterable[Edge]) -> float:
     return total
 
 
-def validate_solution(problem: Problem, solution: Solution) -> ValidationResult:
-    """Validate connectivity of a solution and compare claimed vs. computed cost."""
+def _print_report(result, solution, instance_name=None):
+    name = instance_name or "instance"
+    status = "VALID" if result.valid else "INVALID"
+    print(f"[{status}] {name}")
+    print(f"- claimed cost: {solution.cost:.3f} (optimal flag: {int(solution.is_optimal)})")
+    print(f"- recomputed cost: {result.computed_cost:.3f}")
+    if not result.claimed_cost_matches:
+        print("  note: claimed and computed costs differ")
+    if result.invalid_edges:
+        print(f"- invalid edges (node ids out of range): {result.invalid_edges}")
+    if result.unreachable_sinks:
+        print(f"- unreachable sink node ids: {result.unreachable_sinks}")
+
+
+def validate_solution(problem, solution, instance_name=None, emit_report=False):
+    """
+    Validate connectivity of a solution and compare claimed vs. computed cost.
+
+    If emit_report is True, a short summary is printed.
+    """
     total_nodes = problem.total_nodes
-    invalid_edges: List[Edge] = []
-    adjacency: List[List[int]] = [[] for _ in range(total_nodes)]
+    invalid_edges = []
+    adjacency = [[] for _ in range(total_nodes)]
 
     for u, v in solution.edges:
         if not (1 <= u <= total_nodes and 1 <= v <= total_nodes):
@@ -33,7 +48,7 @@ def validate_solution(problem: Problem, solution: Solution) -> ValidationResult:
         adjacency[v - 1].append(u - 1)
 
     visited = [False] * total_nodes
-    queue: deque[int] = deque()
+    queue = deque()
 
     for src_idx in range(problem.num_sources):
         visited[src_idx] = True
@@ -46,7 +61,7 @@ def validate_solution(problem: Problem, solution: Solution) -> ValidationResult:
                 visited[neighbor] = True
                 queue.append(neighbor)
 
-    unreachable_sinks: List[int] = []
+    unreachable_sinks = []
     for sink_offset in range(problem.num_sinks):
         node_idx = problem.num_sources + sink_offset
         if not visited[node_idx]:
@@ -56,10 +71,15 @@ def validate_solution(problem: Problem, solution: Solution) -> ValidationResult:
     claimed_cost_matches = math.isclose(computed_cost, solution.cost, rel_tol=1e-6, abs_tol=1e-9)
     valid = not invalid_edges and not unreachable_sinks
 
-    return ValidationResult(
+    result = ValidationResult(
         valid=valid,
         unreachable_sinks=unreachable_sinks,
         invalid_edges=invalid_edges,
         computed_cost=computed_cost,
         claimed_cost_matches=claimed_cost_matches,
     )
+
+    if emit_report:
+        _print_report(result, solution, instance_name=instance_name)
+
+    return result

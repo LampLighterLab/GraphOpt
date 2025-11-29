@@ -1,14 +1,11 @@
-from __future__ import annotations
-
 from pathlib import Path
-from typing import Iterable, List
 
 import numpy as np
 
 from .models import Edge, Problem, Solution
 
 
-def _parse_coordinates(lines: List[str], count: int, start_index: int) -> np.ndarray:
+def _parse_coordinates(lines, count, start_index):
     coords = []
     for idx in range(count):
         line_no = start_index + idx + 1  # +1 for 1-based human-friendly numbering
@@ -23,7 +20,7 @@ def _parse_coordinates(lines: List[str], count: int, start_index: int) -> np.nda
     return np.array(coords, dtype=float)
 
 
-def load_problem(path: Path) -> Problem:
+def load_problem(path):
     """Load a problem instance from the specified file."""
     file_path = Path(path)
     if not file_path.exists():
@@ -51,7 +48,7 @@ def load_problem(path: Path) -> Problem:
     return Problem(sources=sources, sinks=sinks)
 
 
-def load_solution(path: Path) -> Solution:
+def load_solution(path):
     """Load a solution from the specified file."""
     file_path = Path(path)
     if not file_path.exists():
@@ -68,7 +65,7 @@ def load_solution(path: Path) -> Solution:
     except ValueError as exc:
         raise ValueError("First line must contain the cost and optimality flag (0 or 1)") from exc
 
-    edges: List[Edge] = []
+    edges = []
     for idx, line in enumerate(lines[1:], start=2):
         parts = line.split()
         if len(parts) != 2:
