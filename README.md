@@ -30,6 +30,21 @@ Solutions should be returned with, on the first line, the computed cost of the n
 2 4
 ```
 
+## Quick start
+
+1. Install dependencies (Python 3.14). With `uv`:
+   ```
+   uv venv --python 3.14 .venv
+   source .venv/bin/activate
+   uv pip install -e .
+   ```
+   or with pip: `python -m pip install -e .`
+2. Validate and visualize an instance/solution pair (expects matching filenames in `data/` and `solutions/`):
+   ```
+   python main.py un_1_3
+   ```
+   An SVG is written to `visualizations/un_1_3.svg`. Add `--skip-visualization` to only run validation.
+
 ## Initial tasks
 
 - Create a visualization of the solution
