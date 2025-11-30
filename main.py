@@ -8,6 +8,7 @@ from graphopt.visualization import render_pygal
 INSTANCE_NAME = "un_1_3"  # matches filenames in data/ and solutions/
 OUTPUT_DIR = Path("visualizations")
 SKIP_VISUALIZATION = False
+SHOW_IN_BROWSER = True  # if True, open in browser instead of saving to disk
 # ------------------------------------------------------------------
 
 
@@ -19,15 +20,36 @@ def main() -> None:
 
     problem = load_problem(problem_path)
     solution = load_solution(solution_path)
-    validation = validate_solution(problem, solution, instance_name=INSTANCE_NAME, emit_report=True)
+    validation = validate_solution(
+        problem, solution, instance_name=INSTANCE_NAME, emit_report=True
+    )
 
     if SKIP_VISUALIZATION:
+        return
+
+    if SHOW_IN_BROWSER:
+        render_pygal(
+            problem,
+            solution,
+            output_path=None,
+            instance_name=INSTANCE_NAME,
+            validation=validation,
+            display_only=True,
+        )
+        print("Visualization opened in browser (temporary file).")
         return
 
     output_dir = OUTPUT_DIR if OUTPUT_DIR.is_absolute() else repo_root / OUTPUT_DIR
     output_path = output_dir / f"{INSTANCE_NAME}.svg"
 
-    svg_path = render_pygal(problem, solution, output_path, instance_name=INSTANCE_NAME, validation=validation)
+    svg_path = render_pygal(
+        problem,
+        solution,
+        output_path,
+        instance_name=INSTANCE_NAME,
+        validation=validation,
+        display_only=False,
+    )
     print(f"Visualization written to {svg_path}")
 
 

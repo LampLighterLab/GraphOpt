@@ -11,6 +11,7 @@ def render_pygal(
     *,
     instance_name=None,
     validation=None,
+    display_only=False,
 ):
     """Render a solution with pygal and save it to an SVG file."""
     style = Style(
@@ -69,6 +70,10 @@ def render_pygal(
         show_dots=True,
         dots_size=16,
     )
+
+    if display_only:
+        chart.render_in_browser()
+        return None
 
     output_path = Path(output_path)
     output_path.parent.mkdir(parents=True, exist_ok=True)
