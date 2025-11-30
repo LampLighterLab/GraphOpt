@@ -10,9 +10,19 @@ dependencies = [
     "pygal",
 ]
 
+[project.optional-dependencies]
+test = [
+    "pytest",
+]
+
 [build-system]
 requires = ["setuptools>=68", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [tool.setuptools.packages.find]
 include = ["graphopt"]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.0.1",
+]
