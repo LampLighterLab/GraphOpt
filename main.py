@@ -1,38 +1,58 @@
 from pathlib import Path
 
-from graphopt.io_utils import load_problem, load_solution
-from graphopt.validation import validate_solution
+from graphopt.io_utils import load_problem, write_solution
+from graphopt.validation import compute_total_cost, validate_solution
 from graphopt.visualization import render_pygal
 
-# --- Configuration (edit these when trying new instances/paths) ---
-INSTANCE_NAME = "un_1_3"  # matches filenames in data/ and solutions/
+# --- Configuration ---
+INSTANCE_NAME = "un_1_3"  # matches filenames in data/
+SOLUTION_VARIANT = "generated"  # will be written to solutions/<instance>/<variant>
 OUTPUT_DIR = Path("visualizations")
-SKIP_VISUALIZATION = False
-SHOW_IN_BROWSER = True  # if True, open in browser instead of saving to disk
-# ------------------------------------------------------------------
+SHOW_IN_BROWSER = True
+# ----------------------
 
 
-def main() -> None:
+def trivial_solver(problem):
+    """Example solver: connect every sink to the first source."""
+    num_sources = len(problem["sources"])
+    num_sinks = len(problem["sinks"])
+    if num_sources == 0:
+        raise ValueError("Problem has no sources to connect sinks.")
+    edges = []
+    for sink_idx in range(num_sinks):
+        sink_node_id = num_sources + sink_idx + 1  # 1-based ids, sources first
+        edges.append((1, sink_node_id))
+
+    cost = compute_total_cost(problem, edges)
+    return {"cost": cost, "is_optimal": False, "edges": edges}
+
+
+def main():
     repo_root = Path(__file__).resolve().parent
-
     problem_path = repo_root / "data" / INSTANCE_NAME
-    solution_path = repo_root / "solutions" / INSTANCE_NAME
-
     problem = load_problem(problem_path)
-    solution = load_solution(solution_path)
+
+    solution = trivial_solver(problem)
+
+    solution_dir = repo_root / "solutions" / INSTANCE_NAME
+    solution_path = solution_dir / SOLUTION_VARIANT
+    write_solution(solution_path, solution)
+    print(f"Wrote solution to {solution_path}")
+
     validation = validate_solution(
-        problem, solution, instance_name=INSTANCE_NAME, emit_report=True
+        problem,
+        solution,
+        instance_name=f"{INSTANCE_NAME}/{SOLUTION_VARIANT}",
+        emit_report=True,
     )
 
-    if SKIP_VISUALIZATION:
-        return
-
+    vis_label = f"{INSTANCE_NAME.replace('/', '_')}__{SOLUTION_VARIANT}"
     if SHOW_IN_BROWSER:
         render_pygal(
             problem,
             solution,
             output_path=None,
-            instance_name=INSTANCE_NAME,
+            instance_name=vis_label,
             validation=validation,
             display_only=True,
         )
@@ -40,13 +60,12 @@ def main() -> None:
         return
 
     output_dir = OUTPUT_DIR if OUTPUT_DIR.is_absolute() else repo_root / OUTPUT_DIR
-    output_path = output_dir / f"{INSTANCE_NAME}.svg"
-
+    output_path = output_dir / f"{vis_label}.svg"
     svg_path = render_pygal(
         problem,
         solution,
         output_path,
-        instance_name=INSTANCE_NAME,
+        instance_name=vis_label,
         validation=validation,
         display_only=False,
     )

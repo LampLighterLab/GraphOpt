@@ -84,3 +84,14 @@ def load_solution(path):
             raise ValueError(f"Line {idx}: edges must be integer node ids") from exc
 
     return {"cost": cost, "is_optimal": is_optimal, "edges": edges}
+
+
+def write_solution(path, solution):
+    """Write a solution dict to disk in the expected format."""
+    file_path = Path(path)
+    file_path.parent.mkdir(parents=True, exist_ok=True)
+
+    lines = [f"{solution['cost']} {int(solution['is_optimal'])}"]
+    lines += [f"{u} {v}" for u, v in solution["edges"]]
+    file_path.write_text("\n".join(lines) + "\n")
+    return file_path
