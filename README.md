@@ -39,14 +39,14 @@ Solutions should be returned with, on the first line, the computed cost of the n
    uv pip install -e .
    ```
    or with pip: `python -m pip install -e .`
-2. Validate and visualize an instance/solution pair. Set `PROBLEM_NAME` and `SOLUTION_VARIANT` in `main.py` (solutions live in `solutions/<problem>/<variant>`), then run:
+2. Validate and visualize an instance/solution pair. Set `PROBLEM_NAME` and `SOLUTION_VARIANT` in `validate.py` (solutions live in `solutions/<problem>/<variant>`), then run:
    ```
-   python main.py
+   python validate.py
    ```
    An SVG is written to `visualizations/<problem>__<variant>.svg` (unless `SHOW_IN_BROWSER` is set to True).
-3. Generate a trivial solution and visualize it via the solver skeleton:
+3. Generate a trivial solution and visualize it via the solver skeleton. Set `PROBLEM_NAME`, `SOLUTION_VARIANT`, `SHOW_IN_BROWSER`, and `OUTPUT_DIR` in `main.py`, then run:
    ```
-   python solve_and_visualize.py
+   python main.py
    ```
    This writes a new solution file to `solutions/<problem>/<variant>` and a visualization in `visualizations/`.
 

@@ -95,3 +95,25 @@ def write_solution(path, solution):
     lines += [f"{u} {v}" for u, v in solution["edges"]]
     file_path.write_text("\n".join(lines) + "\n")
     return file_path
+
+
+def problem_path(repo_root, problem_name):
+    return Path(repo_root) / "data" / problem_name
+
+
+def solution_path(repo_root, problem_name, solution_variant):
+    return Path(repo_root) / "solutions" / problem_name / solution_variant
+
+
+def visualization_path(repo_root, problem_name, solution_variant, output_dir):
+    base = output_dir if Path(output_dir).is_absolute() else Path(repo_root) / output_dir
+    return base / f"{problem_name}__{solution_variant}.svg"
+
+
+def load_instance(repo_root, problem_name, solution_variant=None):
+    """Load a problem and optional solution by name."""
+    prob = load_problem(problem_path(repo_root, problem_name))
+    if solution_variant is None:
+        return prob, None
+    sol = load_solution(solution_path(repo_root, problem_name, solution_variant))
+    return prob, sol

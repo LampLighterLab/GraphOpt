@@ -1,12 +1,17 @@
 from pathlib import Path
 
-from graphopt.io_utils import load_problem, write_solution
+from graphopt.io_utils import (
+    load_instance,
+    solution_path,
+    visualization_path,
+    write_solution,
+)
 from graphopt.validation import compute_total_cost, validate_solution
 from graphopt.visualization import render_pygal
 
 # --- Configuration ---
-INSTANCE_NAME = "un_1_3"  # matches filenames in data/
-SOLUTION_VARIANT = "generated"  # will be written to solutions/<instance>/<variant>
+PROBLEM_NAME = "un_1_3"  # matches filenames in data/
+SOLUTION_VARIANT = "generated"  # will be written to solutions/<problem>/<variant>
 OUTPUT_DIR = Path("visualizations")
 SHOW_IN_BROWSER = True
 # ----------------------
@@ -29,24 +34,18 @@ def trivial_solver(problem):
 
 def main():
     repo_root = Path(__file__).resolve().parent
-    problem_path = repo_root / "data" / INSTANCE_NAME
-    problem = load_problem(problem_path)
+    problem, _ = load_instance(repo_root, PROBLEM_NAME)
 
     solution = trivial_solver(problem)
 
-    solution_dir = repo_root / "solutions" / INSTANCE_NAME
-    solution_path = solution_dir / SOLUTION_VARIANT
-    write_solution(solution_path, solution)
-    print(f"Wrote solution to {solution_path}")
+    sol_path = solution_path(repo_root, PROBLEM_NAME, SOLUTION_VARIANT)
+    write_solution(sol_path, solution)
+    print(f"Wrote solution to {sol_path}")
 
-    validation = validate_solution(
-        problem,
-        solution,
-        instance_name=f"{INSTANCE_NAME}/{SOLUTION_VARIANT}",
-        emit_report=True,
-    )
+    instance_label = f"{PROBLEM_NAME}/{SOLUTION_VARIANT}"
+    validation = validate_solution(problem, solution, instance_name=instance_label, emit_report=True)
 
-    vis_label = f"{INSTANCE_NAME.replace('/', '_')}__{SOLUTION_VARIANT}"
+    vis_label = f"{PROBLEM_NAME.replace('/', '_')}__{SOLUTION_VARIANT}"
     if SHOW_IN_BROWSER:
         render_pygal(
             problem,
@@ -59,8 +58,7 @@ def main():
         print("Visualization opened in browser (temporary file).")
         return
 
-    output_dir = OUTPUT_DIR if OUTPUT_DIR.is_absolute() else repo_root / OUTPUT_DIR
-    output_path = output_dir / f"{vis_label}.svg"
+    output_path = visualization_path(repo_root, PROBLEM_NAME, SOLUTION_VARIANT, OUTPUT_DIR)
     svg_path = render_pygal(
         problem,
         solution,
