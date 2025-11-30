@@ -3,12 +3,10 @@ from collections import deque
 
 import numpy as np
 
-from .models import Edge, Problem, Solution, ValidationResult
-
 
 def compute_total_cost(problem, edges):
     """Compute the total Euclidean cost of all edges."""
-    coords = problem.node_coordinates
+    coords = np.vstack([problem["sources"], problem["sinks"]])
     total = 0.0
     for u, v in edges:
         total += float(np.linalg.norm(coords[u - 1] - coords[v - 1]))
@@ -17,16 +15,18 @@ def compute_total_cost(problem, edges):
 
 def _print_report(result, solution, instance_name=None):
     name = instance_name or "instance"
-    status = "VALID" if result.valid else "INVALID"
+    status = "VALID" if result["valid"] else "INVALID"
     print(f"[{status}] {name}")
-    print(f"- claimed cost: {solution.cost:.3f} (optimal flag: {int(solution.is_optimal)})")
-    print(f"- recomputed cost: {result.computed_cost:.3f}")
-    if not result.claimed_cost_matches:
+    print(
+        f"- claimed cost: {solution['cost']:.3f} (optimal flag: {int(solution['is_optimal'])})"
+    )
+    print(f"- recomputed cost: {result['computed_cost']:.3f}")
+    if not result["claimed_cost_matches"]:
         print("  note: claimed and computed costs differ")
-    if result.invalid_edges:
-        print(f"- invalid edges (node ids out of range): {result.invalid_edges}")
-    if result.unreachable_sinks:
-        print(f"- unreachable sink node ids: {result.unreachable_sinks}")
+    if result["invalid_edges"]:
+        print(f"- invalid edges (node ids out of range): {result['invalid_edges']}")
+    if result["unreachable_sinks"]:
+        print(f"- unreachable sink node ids: {result['unreachable_sinks']}")
 
 
 def validate_solution(problem, solution, instance_name=None, emit_report=False):
@@ -35,11 +35,13 @@ def validate_solution(problem, solution, instance_name=None, emit_report=False):
 
     If emit_report is True, a short summary is printed.
     """
-    total_nodes = problem.total_nodes
+    num_sources = len(problem["sources"])
+    num_sinks = len(problem["sinks"])
+    total_nodes = num_sources + num_sinks
     invalid_edges = []
     adjacency = [[] for _ in range(total_nodes)]
 
-    for u, v in solution.edges:
+    for u, v in solution["edges"]:
         if not (1 <= u <= total_nodes and 1 <= v <= total_nodes):
             invalid_edges.append((u, v))
             continue
@@ -50,7 +52,7 @@ def validate_solution(problem, solution, instance_name=None, emit_report=False):
     visited = [False] * total_nodes
     queue = deque()
 
-    for src_idx in range(problem.num_sources):
+    for src_idx in range(num_sources):
         visited[src_idx] = True
         queue.append(src_idx)
 
@@ -62,22 +64,26 @@ def validate_solution(problem, solution, instance_name=None, emit_report=False):
                 queue.append(neighbor)
 
     unreachable_sinks = []
-    for sink_offset in range(problem.num_sinks):
-        node_idx = problem.num_sources + sink_offset
+    for sink_offset in range(num_sinks):
+        node_idx = num_sources + sink_offset
         if not visited[node_idx]:
             unreachable_sinks.append(node_idx + 1)  # convert back to 1-based id
 
-    computed_cost = compute_total_cost(problem, [edge for edge in solution.edges if edge not in invalid_edges])
-    claimed_cost_matches = math.isclose(computed_cost, solution.cost, rel_tol=1e-6, abs_tol=1e-9)
+    computed_cost = compute_total_cost(
+        problem, [edge for edge in solution["edges"] if edge not in invalid_edges]
+    )
+    claimed_cost_matches = math.isclose(
+        computed_cost, solution["cost"], rel_tol=1e-6, abs_tol=1e-9
+    )
     valid = not invalid_edges and not unreachable_sinks
 
-    result = ValidationResult(
-        valid=valid,
-        unreachable_sinks=unreachable_sinks,
-        invalid_edges=invalid_edges,
-        computed_cost=computed_cost,
-        claimed_cost_matches=claimed_cost_matches,
-    )
+    result = {
+        "valid": valid,
+        "unreachable_sinks": unreachable_sinks,
+        "invalid_edges": invalid_edges,
+        "computed_cost": computed_cost,
+        "claimed_cost_matches": claimed_cost_matches,
+    }
 
     if emit_report:
         _print_report(result, solution, instance_name=instance_name)

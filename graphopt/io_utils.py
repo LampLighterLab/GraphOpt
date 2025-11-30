@@ -2,8 +2,6 @@ from pathlib import Path
 
 import numpy as np
 
-from .models import Edge, Problem, Solution
-
 
 def _parse_coordinates(lines, count, start_index):
     coords = []
@@ -12,7 +10,9 @@ def _parse_coordinates(lines, count, start_index):
         try:
             x_str, y_str = lines[start_index + idx].split()
         except ValueError as exc:
-            raise ValueError(f"Line {line_no}: expected two numbers for coordinates") from exc
+            raise ValueError(
+                f"Line {line_no}: expected two numbers for coordinates"
+            ) from exc
         try:
             coords.append((float(x_str), float(y_str)))
         except ValueError as exc:
@@ -26,7 +26,9 @@ def load_problem(path):
     if not file_path.exists():
         raise FileNotFoundError(f"Problem file not found: {file_path}")
 
-    lines = [line.strip() for line in file_path.read_text().splitlines() if line.strip()]
+    lines = [
+        line.strip() for line in file_path.read_text().splitlines() if line.strip()
+    ]
     if not lines:
         raise ValueError(f"Problem file is empty: {file_path}")
 
@@ -35,7 +37,9 @@ def load_problem(path):
         num_sources = int(num_sources_str)
         num_sinks = int(num_sinks_str)
     except ValueError as exc:
-        raise ValueError("First line must contain two integers: number_of_sources number_of_sinks") from exc
+        raise ValueError(
+            "First line must contain two integers: number_of_sources number_of_sinks"
+        ) from exc
 
     expected_lines = 1 + num_sources + num_sinks
     if len(lines) < expected_lines:
@@ -45,7 +49,7 @@ def load_problem(path):
 
     sources = _parse_coordinates(lines, num_sources, 1)
     sinks = _parse_coordinates(lines, num_sinks, 1 + num_sources)
-    return Problem(sources=sources, sinks=sinks)
+    return {"sources": sources, "sinks": sinks}
 
 
 def load_solution(path):
@@ -54,7 +58,9 @@ def load_solution(path):
     if not file_path.exists():
         raise FileNotFoundError(f"Solution file not found: {file_path}")
 
-    lines = [line.strip() for line in file_path.read_text().splitlines() if line.strip()]
+    lines = [
+        line.strip() for line in file_path.read_text().splitlines() if line.strip()
+    ]
     if not lines:
         raise ValueError(f"Solution file is empty: {file_path}")
 
@@ -63,7 +69,9 @@ def load_solution(path):
         cost = float(cost_str)
         is_optimal = bool(int(optimality_flag_str))
     except ValueError as exc:
-        raise ValueError("First line must contain the cost and optimality flag (0 or 1)") from exc
+        raise ValueError(
+            "First line must contain the cost and optimality flag (0 or 1)"
+        ) from exc
 
     edges = []
     for idx, line in enumerate(lines[1:], start=2):
@@ -75,4 +83,4 @@ def load_solution(path):
         except ValueError as exc:
             raise ValueError(f"Line {idx}: edges must be integer node ids") from exc
 
-    return Solution(cost=cost, is_optimal=is_optimal, edges=edges)
+    return {"cost": cost, "is_optimal": is_optimal, "edges": edges}

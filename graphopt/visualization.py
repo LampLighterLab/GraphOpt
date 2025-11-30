@@ -3,8 +3,6 @@ from pathlib import Path
 import pygal
 from pygal.style import Style
 
-from .models import Problem, Solution, ValidationResult
-
 
 def render_pygal(
     problem,
@@ -39,29 +37,24 @@ def render_pygal(
     chart.title = f"Utilidor network: {name}"
 
     if validation:
-        status = "valid" if validation.valid else "invalid"
-        chart.subtitle = f"{status} | claimed cost {solution.cost:.3f}, recomputed {validation.computed_cost:.3f}"
+        status = "valid" if validation["valid"] else "invalid"
+        chart.subtitle = (
+            f"{status} | claimed cost {solution['cost']:.3f}, recomputed {validation['computed_cost']:.3f}"
+        )
 
-    coords = problem.node_coordinates
+    coords = problem["sources"].tolist() + problem["sinks"].tolist()
 
     edge_series = []
-    for u, v in solution.edges:
-        edge_series.append(
-            {"value": (coords[u - 1][0], coords[u - 1][1]), "label": f"{u}-{v}"}
-        )
-        edge_series.append(
-            {"value": (coords[v - 1][0], coords[v - 1][1]), "label": f"{u}-{v}"}
-        )
+    for u, v in solution["edges"]:
+        edge_series.append({"value": (coords[u - 1][0], coords[u - 1][1]), "label": f"{u}-{v}"})
+        edge_series.append({"value": (coords[v - 1][0], coords[v - 1][1]), "label": f"{u}-{v}"})
         edge_series.append(None)  # break line between edges
     if edge_series:
         chart.add("Edges", edge_series, stroke=True, show_dots=False)
 
     chart.add(
         "Sources",
-        [
-            {"value": (float(x), float(y)), "label": f"S{i + 1}"}
-            for i, (x, y) in enumerate(problem.sources)
-        ],
+        [{"value": (float(x), float(y)), "label": f"S{i + 1}"} for i, (x, y) in enumerate(problem["sources"])],
         stroke=False,
         show_dots=True,
         dots_size=16,
@@ -70,7 +63,7 @@ def render_pygal(
         "Sinks",
         [
             {"value": (float(x), float(y)), "label": f"T{i}"}
-            for i, (x, y) in enumerate(problem.sinks, start=problem.num_sources + 1)
+            for i, (x, y) in enumerate(problem["sinks"], start=len(problem["sources"]) + 1)
         ],
         stroke=False,
         show_dots=True,
