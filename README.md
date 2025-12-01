@@ -21,13 +21,13 @@ for example
 ```
 means we have 1 source and 3 sinks. The source is at the origin (0, 0), and the sinks are at (0, 4), (1, 3), and (-1, 3).
 
-Solutions should be returned with, on the first line, the computed cost of the network and a boolean (0, 1) indicating if the solution is known to be optimal. Then a new line for each edge, with two integers indicating the start and end nodes of the edge. For example, and possible solution for the above example coudl be
+Solutions should be returned with, on the first line, the computed cost of the network and a boolean (0, 1) indicating if the solution is known to be optimal. Nodes are zero-indexed with sources first (0..N-1) followed by sinks (N..N+M-1). Then add one line per edge with the start and end node ids. For example, a possible solution for the above example could be
 
 ```
 6 1
+0 1
 1 2
-2 3
-2 4
+1 3
 ```
 
 ## Quick start

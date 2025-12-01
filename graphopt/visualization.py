@@ -35,7 +35,7 @@ def render_pygal(
     chart.show_y_axis = False
     chart.legend_at_bottom = True
     chart.legend_at_bottom_columns = 1
-    name = instance_name or output_path.stem
+    name = instance_name or (output_path.stem if output_path else "solution")
     chart.title = f"Utilidor network: {name}"
 
     if validation:
@@ -50,15 +50,15 @@ def render_pygal(
 
     edge_series = []
     for u, v in solution["edges"]:
-        edge_series.append({"value": (coords[u - 1][0], coords[u - 1][1]), "label": f"{u}-{v}"})
-        edge_series.append({"value": (coords[v - 1][0], coords[v - 1][1]), "label": f"{u}-{v}"})
+        edge_series.append({"value": (coords[u][0], coords[u][1]), "label": f"{u}-{v}"})
+        edge_series.append({"value": (coords[v][0], coords[v][1]), "label": f"{u}-{v}"})
         edge_series.append(None)  # break line between edges
     if edge_series:
         chart.add("Edges", edge_series, stroke=True, show_dots=False)
 
     chart.add(
         "Sources",
-        [{"value": (float(x), float(y)), "label": f"S{i + 1}"} for i, (x, y) in enumerate(problem["sources"])],
+        [{"value": (float(x), float(y)), "label": f"S{i}"} for i, (x, y) in enumerate(problem["sources"])],
         stroke=False,
         show_dots=True,
         dots_size=16,
@@ -67,7 +67,7 @@ def render_pygal(
         "Sinks",
         [
             {"value": (float(x), float(y)), "label": f"T{i}"}
-            for i, (x, y) in enumerate(problem["sinks"], start=len(problem["sources"]) + 1)
+            for i, (x, y) in enumerate(problem["sinks"], start=len(problem["sources"]))
         ],
         stroke=False,
         show_dots=True,

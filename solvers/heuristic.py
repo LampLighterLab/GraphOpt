@@ -14,7 +14,7 @@ def _solution(edges, is_optimal=False):
 
 def connect_all_to_first_source(problem):
     """Baseline: connect every sink to the first source."""
-    src_id = 1
+    src_id = 0
     edges = [(src_id, sink_id) for sink_id in sink_ids(problem)]
     cost = compute_total_cost(problem, edges)
     return {"edges": edges, "is_optimal": False, "cost": cost}
@@ -25,11 +25,11 @@ def greedy_nearest_source(problem):
     sources = problem["sources"]
     edges = []
     for sink_idx, sink in enumerate(problem["sinks"]):
-        sink_node_id = len(sources) + sink_idx + 1
+        sink_node_id = len(sources) + sink_idx
         # find nearest source
         distances = np.linalg.norm(sources - sink, axis=1)
         nearest_src_idx = int(np.argmin(distances))
-        edges.append((nearest_src_idx + 1, sink_node_id))
+        edges.append((nearest_src_idx, sink_node_id))
     cost = compute_total_cost(problem, edges)
     return {"edges": edges, "is_optimal": False, "cost": cost}
 
@@ -51,11 +51,11 @@ def greedy_nearest_neighbor(problem):
         best_edge = None
         best_dist = float("inf")
         for u in connected:
-            u_coord = all_coords[u - 1]
-            for v in range(1, total_nodes + 1):
+            u_coord = all_coords[u]
+            for v in range(total_nodes):
                 if v in connected:
                     continue
-                v_coord = all_coords[v - 1]
+                v_coord = all_coords[v]
                 dist = float(np.linalg.norm(u_coord - v_coord))
                 if dist < best_dist:
                     best_dist = dist

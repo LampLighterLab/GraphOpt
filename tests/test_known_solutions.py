@@ -19,7 +19,7 @@ def test_cost_computation():
             (-1, 0),
         ],
     )
-    edges = [(1, 2), (1, 3), (1, 4)]
+    edges = [(0, 1), (0, 2), (0, 3)]
 
     assert compute_total_cost(problem, edges) == 6
     solution = {"cost": 6, "is_optimal": False, "edges": edges}
@@ -30,7 +30,7 @@ def test_cost_computation():
 
 def test_simple_one_sink_solution_valid():
     problem = {"sources": np.array([[0.0, 0.0]]), "sinks": np.array([[3.0, 0.0]])}
-    edges = [(1, 2)]
+    edges = [(0, 1)]
     cost = compute_total_cost(problem, edges)
     solution = {"cost": cost, "is_optimal": False, "edges": edges}
 

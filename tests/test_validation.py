@@ -9,14 +9,14 @@ def make_problem(sources, sinks):
 
 def test_compute_total_cost_simple():
     problem = make_problem(sources=[(0, 0)], sinks=[(1, 0)])
-    edges = [(1, 2)]
+    edges = [(0, 1)]
     cost = compute_total_cost(problem, edges)
     assert cost == 1.0
 
 
 def test_incorrect_solution_cost_flagged():
     problem = make_problem(sources=[(0, 0)], sinks=[(1, 0)])
-    solution = {"cost": 2.0, "is_optimal": False, "edges": [(1, 2)]}
+    solution = {"cost": 2.0, "is_optimal": False, "edges": [(0, 1)]}
 
     result = validate_solution(problem, solution)
     assert result["valid"] is True
@@ -26,18 +26,18 @@ def test_incorrect_solution_cost_flagged():
 def test_unreachable_sink_detected():
     problem = make_problem(sources=[(0, 0)], sinks=[(1, 0), (2, 0)])
     # Only connect first sink
-    solution = {"cost": 2.0, "is_optimal": False, "edges": [(1, 2)]}
+    solution = {"cost": 2.0, "is_optimal": False, "edges": [(0, 1)]}
 
     result = validate_solution(problem, solution)
     assert result["valid"] is False
-    assert result["unreachable_sinks"] == [3]
+    assert result["unreachable_sinks"] == [2]
 
 
 def test_duplicate_edges_flagged():
     problem = make_problem(sources=[(0, 0)], sinks=[(1, 0)])
     # Duplicate edge (undirected)
-    solution = {"cost": 2.0, "is_optimal": False, "edges": [(1, 2), (2, 1)]}
+    solution = {"cost": 2.0, "is_optimal": False, "edges": [(0, 1), (1, 0)]}
 
     result = validate_solution(problem, solution)
     assert result["valid"] is False
-    assert result["duplicate_edges"] == [(2, 1)]
+    assert result["duplicate_edges"] == [(1, 0)]

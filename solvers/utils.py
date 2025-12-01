@@ -5,9 +5,9 @@ def node_count(problem):
 
 
 def source_ids(problem):
-    return list(range(1, len(problem["sources"]) + 1))
+    return list(range(0, len(problem["sources"])))
 
 
 def sink_ids(problem):
-    start = len(problem["sources"]) + 1
+    start = len(problem["sources"])
     return list(range(start, start + len(problem["sinks"])))

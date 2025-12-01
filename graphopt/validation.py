@@ -9,7 +9,7 @@ def compute_total_cost(problem, edges):
     coords = np.vstack([problem["sources"], problem["sinks"]])
     total = 0.0
     for u, v in edges:
-        total += float(np.linalg.norm(coords[u - 1] - coords[v - 1]))
+        total += float(np.linalg.norm(coords[u] - coords[v]))
     return total
 
 
@@ -21,7 +21,7 @@ def _classify_edges(edges, total_nodes):
     seen = set()
 
     for u, v in edges:
-        if not (1 <= u <= total_nodes and 1 <= v <= total_nodes):
+        if not (0 <= u < total_nodes and 0 <= v < total_nodes):
             invalid.append((u, v))
             continue
         normalized = tuple(sorted((u, v)))
@@ -29,8 +29,8 @@ def _classify_edges(edges, total_nodes):
             duplicates.append((u, v))
             continue
         seen.add(normalized)
-        adjacency[u - 1].append(v - 1)
-        adjacency[v - 1].append(u - 1)
+        adjacency[u].append(v)
+        adjacency[v].append(u)
 
     return adjacency, invalid, duplicates
 
@@ -53,12 +53,12 @@ def _reachable_from_sources(num_sources, adjacency, total_nodes):
 
 
 def _find_unreachable_sinks(num_sources, num_sinks, reached):
-    """Return 1-based sink node ids that are not connected to any source."""
+    """Return sink node ids (0-based) that are not connected to any source."""
     unreachable = []
     for sink_offset in range(num_sinks):
         node_idx = num_sources + sink_offset
         if not reached[node_idx]:
-            unreachable.append(node_idx + 1)
+            unreachable.append(node_idx)
     return unreachable
 
 
