@@ -1,12 +1,14 @@
 """Solver entry points and registry."""
 
 from .heuristic import connect_all_to_first_source, greedy_nearest_neighbor, greedy_nearest_source
+from .dp import steiner_subset_dp
 from . import utils
 
 SOLVERS = {
     "connect_all_to_first_source": connect_all_to_first_source,
     "greedy_nearest_source": greedy_nearest_source,
     "greedy_nearest_neighbor": greedy_nearest_neighbor,
+    "steiner_subset_dp": steiner_subset_dp,
 }
 
 
@@ -24,6 +26,7 @@ __all__ = [
     "connect_all_to_first_source",
     "greedy_nearest_source",
     "greedy_nearest_neighbor",
+    "steiner_subset_dp",
     "get_solver",
     "solver_names",
     "utils",

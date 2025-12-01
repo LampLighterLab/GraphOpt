@@ -15,7 +15,7 @@ SOLUTION_VARIANT = "generated"  # will be written to solutions/<problem>/<varian
 OUTPUT_DIR = Path("visualizations")
 DISPLAY_VISUAL = True  # open in browser
 SAVE_VISUAL = True  # write SVG to disk
-SOLVER_NAME = "greedy_nearest_source"  # choose solver key from available solvers
+SOLVER_NAME = "steiner_subset_dp"  # choose solver key from available solvers
 # ----------------------
 
 
