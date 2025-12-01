@@ -36,15 +36,13 @@ def render_pygal(
     chart.legend_at_bottom = True
     chart.legend_at_bottom_columns = 1
     name = instance_name or (output_path.stem if output_path else "solution")
-    chart.title = f"Utilidor network: {name}"
+    chart.title = f"Utilidor network: {name} | cost {solution['cost']:.3f}"
 
     if validation:
         status = "valid" if validation["valid"] else "invalid"
         chart.subtitle = (
             f"{status} | claimed cost {solution['cost']:.3f}, recomputed {validation['computed_cost']:.3f}"
         )
-    else:
-        chart.subtitle = f"cost: {solution['cost']:.3f}"
 
     coords = problem["sources"].tolist() + problem["sinks"].tolist()
 
