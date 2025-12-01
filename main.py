@@ -1,6 +1,11 @@
 from pathlib import Path
 
-from graphopt.io_utils import load_instance, solution_path, visualization_path, write_solution
+from graphopt.io_utils import (
+    load_instance,
+    solution_path,
+    visualization_path,
+    write_solution,
+)
 from graphopt.visualization import render_pygal
 import solvers
 
@@ -8,8 +13,8 @@ import solvers
 PROBLEM_NAME = "un_1_3"  # matches filenames in data/
 SOLUTION_VARIANT = "generated"  # will be written to solutions/<problem>/<variant>
 OUTPUT_DIR = Path("visualizations")
-DISPLAY_VISUAL = True   # open in browser
-SAVE_VISUAL = True      # write SVG to disk
+DISPLAY_VISUAL = True  # open in browser
+SAVE_VISUAL = True  # write SVG to disk
 SOLVER_NAME = "greedy_nearest_source"  # choose solver key from available solvers
 # ----------------------
 
@@ -26,7 +31,9 @@ def main():
     print(f"Wrote solution to {sol_path}")
 
     vis_label = f"{PROBLEM_NAME.replace('/', '_')}__{SOLUTION_VARIANT}"
-    output_path = visualization_path(repo_root, PROBLEM_NAME, SOLUTION_VARIANT, OUTPUT_DIR)
+    output_path = visualization_path(
+        repo_root, PROBLEM_NAME, SOLUTION_VARIANT, OUTPUT_DIR
+    )
     svg_path = render_pygal(
         problem,
         solution,

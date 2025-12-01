@@ -43,6 +43,8 @@ def render_pygal(
         chart.subtitle = (
             f"{status} | claimed cost {solution['cost']:.3f}, recomputed {validation['computed_cost']:.3f}"
         )
+    else:
+        chart.subtitle = f"cost: {solution['cost']:.3f}"
 
     coords = problem["sources"].tolist() + problem["sinks"].tolist()
 
