@@ -7,11 +7,12 @@ from pygal.style import Style
 def render_pygal(
     problem,
     solution,
-    output_path,
+    output_path=None,
     *,
     instance_name=None,
     validation=None,
-    display_only=False,
+    display=False,
+    save=False,
 ):
     """Render a solution with pygal and save it to an SVG file."""
     style = Style(
@@ -71,11 +72,11 @@ def render_pygal(
         dots_size=16,
     )
 
-    if display_only:
+    if display:
         chart.render_in_browser()
-        return None
-
-    output_path = Path(output_path)
-    output_path.parent.mkdir(parents=True, exist_ok=True)
-    chart.render_to_file(str(output_path))
-    return output_path
+    if save and output_path:
+        output_path = Path(output_path)
+        output_path.parent.mkdir(parents=True, exist_ok=True)
+        chart.render_to_file(str(output_path))
+        return output_path
+    return None
