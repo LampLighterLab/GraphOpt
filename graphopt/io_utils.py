@@ -52,6 +52,19 @@ def load_problem(path):
     return {"sources": sources, "sinks": sinks}
 
 
+def write_problem(path, problem):
+    """Write a problem dict to disk in the expected format."""
+    file_path = Path(path)
+    file_path.parent.mkdir(parents=True, exist_ok=True)
+    sources = problem["sources"]
+    sinks = problem["sinks"]
+    lines = [f"{len(sources)} {len(sinks)}"]
+    lines += [f"{x} {y}" for x, y in sources]
+    lines += [f"{x} {y}" for x, y in sinks]
+    file_path.write_text("\n".join(lines) + "\n")
+    return file_path
+
+
 def load_solution(path):
     """Load a solution from the specified file."""
     file_path = Path(path)
