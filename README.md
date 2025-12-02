@@ -43,12 +43,12 @@ Solutions should be returned with, on the first line, the computed cost of the n
    ```
    python validate.py
    ```
-   An SVG is written to `visualizations/<problem>__<variant>.svg` (unless you disable saving).
+   An SVG is written to `visualizations/<problem>/<variant>.svg` (unless you disable saving).
 3. Generate a solution with a selected solver and visualize it. Set `PROBLEM_NAME`, `SOLUTION_VARIANT`, `DISPLAY_VISUAL`, `SAVE_VISUAL`, `OUTPUT_DIR`, and `SOLVER_NAME` in `main.py`, then run:
    ```
    python main.py
    ```
-   This writes a new solution file to `solutions/<problem>/<variant>` and a visualization in `visualizations/`. Available solver names are listed in `solvers/__init__.py` (via `solver_names()`).
+   This writes a new solution file to `solutions/<problem>/<variant>` and a visualization in `visualizations/<problem>/<variant>.svg`. Available solver names are listed in `solvers/__init__.py` (via `solver_names()`).
 
 ## Initial tasks
 

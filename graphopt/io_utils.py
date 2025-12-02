@@ -107,7 +107,13 @@ def solution_path(repo_root, problem_name, solution_variant):
 
 def visualization_path(repo_root, problem_name, solution_variant, output_dir):
     base = output_dir if Path(output_dir).is_absolute() else Path(repo_root) / output_dir
-    return base / f"{problem_name}__{solution_variant}.svg"
+    return base / problem_name / f"{solution_variant}.svg"
+
+
+def make_output_paths(repo_root, problem_name, solution_variant, output_dir):
+    sol_path = solution_path(repo_root, problem_name, solution_variant)
+    vis_path = visualization_path(repo_root, problem_name, solution_variant, output_dir)
+    return sol_path, vis_path
 
 
 def load_instance(repo_root, problem_name, solution_variant=None):
