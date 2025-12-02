@@ -10,12 +10,12 @@ from graphopt.visualization import render_pygal
 import solvers
 
 # --- Configuration ---
-PROBLEM_NAME = "un_1_3"  # matches filenames in data/
+PROBLEM_NAME = "un_2_20"  # matches filenames in data/
 SOLUTION_VARIANT = "generated"  # will be written to solutions/<problem>/<variant>
 OUTPUT_DIR = Path("visualizations")
 DISPLAY_VISUAL = True  # open in browser
 SAVE_VISUAL = True  # write SVG to disk
-SOLVER_NAME = "steiner_subset_dp"  # choose solver key from available solvers
+SOLVER_NAME = "minimum_spanning_forest_source_rooted"
 # ----------------------
 
 

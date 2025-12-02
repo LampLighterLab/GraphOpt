@@ -45,7 +45,9 @@ def run_benchmark():
             )
 
             # write solution to solutions/<problem>/<solver>
-            sol_path, vis_path = make_output_paths(repo_root, problem_name, solver_name, OUTPUT_DIR)
+            sol_path, vis_path = make_output_paths(
+                repo_root, problem_name, solver_name, OUTPUT_DIR
+            )
             write_solution(sol_path, solution)
 
             if DISPLAY_VISUAL or SAVE_VISUAL:
