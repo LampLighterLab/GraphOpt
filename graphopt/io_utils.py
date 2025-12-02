@@ -91,8 +91,12 @@ def write_solution(path, solution):
     file_path = Path(path)
     file_path.parent.mkdir(parents=True, exist_ok=True)
 
+    # normalize edges: sort endpoints within each edge, then sort list
+    normalized_edges = [tuple(sorted((u, v))) for u, v in solution["edges"]]
+    normalized_edges = sorted(normalized_edges)
+
     lines = [f"{solution['cost']} {int(solution['is_optimal'])}"]
-    lines += [f"{u} {v}" for u, v in solution["edges"]]
+    lines += [f"{u} {v}" for u, v in normalized_edges]
     file_path.write_text("\n".join(lines) + "\n")
     return file_path
 
